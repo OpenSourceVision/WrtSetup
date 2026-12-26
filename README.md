@@ -14,9 +14,13 @@
 
 1. 打开固件选择器：<https://firmware-selector.immortalwrt.org/>
 2. 输入设备型号，选择 25.12 版本。
-3. 在「预安装的软件包」中整段填入 [Software.md](./Software.md) 里的 25.12 软件包清单。
+3. 「预安装的软件包」默认已填入构建站自带的基础包，把 [Software.md](./Software.md) 里的 25.12 软件包清单**追加在末尾**（空格分隔，不要覆盖原有内容）。
+
+<img src="./预安装的软件包.png" alt="预安装的软件包" />
 
 4. 把 [`Bypass-25.12.sh`](./Bypass-25.12.sh) 的内容复制到「首次启动时运行的脚本（uci-defaults）」。
+
+<img src="./首次启动时运行的脚本（uci-defaults）.png" alt="首次启动时运行的脚本" />
 
 5. 点击「请求构建」，下载 **COMBINED-EFI (SQUASHFS)** 镜像。
 
