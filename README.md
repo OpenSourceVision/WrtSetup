@@ -14,7 +14,11 @@
 
 1. 打开固件选择器：<https://firmware-selector.immortalwrt.org/>
 2. 输入设备型号，选择 25.12 版本。
-3. 复制 [Software.md](./Software.md) 顶部的完整软件包清单（106 个包，含默认基础包），整段粘贴到「预安装的软件包」框中（覆盖默认内容）。
+3. 复制下面整行清单（106 个包，含默认基础包），整段粘贴到「预安装的软件包」框中（覆盖默认内容）。各包用途与透明代理依赖说明见 [Software.md](./Software.md)。
+
+```text
+apk-openssl autocore automount base-files block-mount ca-bundle default-settings-chn dnsmasq-full dropbear fdisk firewall4 fstools grub2-bios-setup i915-firmware-dmc kmod-8139cp kmod-8139too kmod-button-hotplug kmod-e1000e kmod-fs-f2fs kmod-i40e kmod-igb kmod-igbvf kmod-igc kmod-ixgbe kmod-ixgbevf kmod-nf-nathelper kmod-nft-offload kmod-pcnet32 kmod-r8101 kmod-r8125 kmod-r8126 kmod-r8168 kmod-tulip kmod-usb-hid kmod-usb-net kmod-usb-net-asix kmod-usb-net-asix-ax88179 kmod-usb-net-rtl8150 kmod-usb-net-rtl8152-vendor kmod-vmxnet3 libc libgcc libustream-openssl logd luci mkf2fs mtd netifd nftables odhcp6c odhcpd-ipv6only partx-utils ppp ppp-mod-pppoe procd-ujail uci uclient-fetch urandom-seed urngd kmod-amazon-ena kmod-amd-xgbe kmod-bnx2 kmod-e1000 kmod-dwmac-intel kmod-forcedeth kmod-fs-vfat kmod-tg3 kmod-drm-i915 luci-i18n-base-zh-cn luci-i18n-firewall-zh-cn luci-i18n-package-manager-zh-cn openssh-sftp-server curl wget-ssl nano htop iperf3 luci-theme-argon luci-app-diskman luci-i18n-diskman-zh-cn luci-app-ttyd luci-i18n-ttyd-zh-cn kmod-nft-queue kmod-nfnetlink-queue kmod-tun kmod-nft-tproxy kmod-nft-socket kmod-nft-nat ip-full ipset kmod-inet-diag bash coreutils-nohup kmod-fs-ext4 e2fsprogs kmod-fs-ntfs3 kmod-fs-exfat kmod-usb-storage smartmontools tcpdump bind-dig ethtool unzip tar irqbalance kmod-tcp-bbr
+```
 
 <img src="./预安装的软件包.png" alt="预安装的软件包" />
 
