@@ -6,18 +6,29 @@ LAN_IP="192.168.110.110/24"
 # 主路由网关（请改成你实际的主路由 IP）
 MAIN_GATEWAY="192.168.110.1"
 
-# 设置 LAN IP
+# 设置 LAN IP，默认路由与上游 DNS 指向主路由
 uci set network.lan.ipaddr="$LAN_IP"
 uci set network.lan.gateway="$MAIN_GATEWAY"
 uci set network.lan.dns="$MAIN_GATEWAY"
+# 不分配 IPv6 前缀，避免旁路由给客户端发 IPv6 地址
+uci -q delete network.lan.ip6assign
 uci commit network
 
 # 关闭旁路由 DHCP（由主路由统一分配）
 uci set dhcp.lan.ignore='1'
+# 关闭 odhcpd 的 RA / DHCPv6 / NDP，避免与主路由的 IPv6 广播冲突
+uci set dhcp.lan.ra='disabled'
+uci set dhcp.lan.dhcpv6='disabled'
+uci set dhcp.lan.ndp='disabled'
 uci commit dhcp
 
-# 防火墙开启 LAN 动态伪装
-uci set firewall.@zone[0].masq='1'
+# 防火墙 LAN 区开启动态伪装（masq），让回程流量经旁路由返回，避免三角路由
+LAN_ZONE=$(uci -q show firewall | grep "\.name='lan'" | cut -d. -f2 | head -n1)
+[ -z "$LAN_ZONE" ] && LAN_ZONE='@zone[0]'
+uci set "firewall.$LAN_ZONE.masq=1"
+# 关闭软/硬件流量卸载，避免绕过 netfilter 导致透明代理与 DNS 分流失效
+uci set firewall.@defaults[0].flow_offloading='0'
+uci set firewall.@defaults[0].flow_offloading_hw='0'
 uci commit firewall
 
 # NTP 时间同步

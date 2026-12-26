@@ -24,16 +24,16 @@ luci-i18n-base-zh-cn luci-i18n-firewall-zh-cn luci-i18n-package-manager-zh-cn op
 | `iperf3` | 网络测速 |
 | `kmod-nft-queue` | nftables 队列内核模块，将数据包送入用户态队列 |
 | `kmod-nfnetlink-queue` | NFQUEUE 内核模块，配合 nft queue 实现流量接管（如透明代理） |
-| `dnsmasq-full` | 替换默认 dnsmasq，支持 nftset/ipset 域名分流（透明代理几乎必需） |
+| `dnsmasq-full` | 固件默认自带：替换默认 dnsmasq，支持 nftset/ipset 域名分流（无需手动添加） |
 | `kmod-tun` | TUN 模式必需内核模块 |
 | `kmod-nft-tproxy` / `kmod-nft-socket` | TProxy 模式接管 TCP/UDP 所需 |
 | `kmod-nft-nat` | nftables NAT，REDIRECT 模式及 DNS 劫持所需 |
 | `ip-full` | 完整版 ip 命令，策略路由（ip rule / fwmark）所需 |
 | `ipset` | ipset 集合支持，OpenClash / ShellCrash 等分流脚本兼容 |
 | `kmod-inet-diag` | 连接所属进程查询，sing-box / mihomo 进程匹配规则所需 |
-| `ca-bundle` | CA 证书，订阅 / 规则集 HTTPS 下载校验 |
+| `ca-bundle` | 固件默认自带：CA 证书，订阅 / 规则集 HTTPS 下载校验 |
 | `bash` / `coreutils-nohup` | 代理管理脚本（OpenClash / ShellCrash 等）依赖 |
-| `block-mount` | 磁盘挂载管理基础 |
+| `block-mount` | 固件默认自带：磁盘挂载管理基础 |
 | `kmod-fs-ext4` / `e2fsprogs` | ext4 读写与格式化 |
 | `kmod-fs-ntfs3` / `kmod-fs-exfat` | NTFS / exFAT 移动硬盘支持 |
 | `kmod-usb-storage` | USB 存储识别（x86 固件一般已内置） |
@@ -58,7 +58,7 @@ luci-i18n-base-zh-cn luci-i18n-firewall-zh-cn luci-i18n-package-manager-zh-cn op
 | DNS 分流域名集合 | `dnsmasq-full`（nftset）或 `ipset` | 三家通用 |
 | 进程匹配规则 | `kmod-inet-diag` | sing-box / mihomo 支持，xray 无此功能 |
 
-注：`dnsmasq-full` 与默认 `dnsmasq` 冲突，25.12 使用 apk，`apk add dnsmasq-full` 会自动替换；建议先下载好包再操作，避免断网。
+注：`dnsmasq-full` 与默认 `dnsmasq` 冲突，25.12 构建已默认包含 `dnsmasq-full`，无需在软件包清单中重复添加；如需另行更换，25.12 使用 apk，`apk add dnsmasq-full` 会自动替换，建议先下载好包再操作，避免断网。
 
 ## 可选 LuCI 代理插件
 
